@@ -1,5 +1,4 @@
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Hosting;
 
 // Interface
 public interface IMessageService
@@ -65,7 +64,7 @@ class Program
         services.Clear();
         services.AddScoped<IMessageService, SmsService>();
         services.AddScoped<NotificationService>();
-        
+
         var scopedProvider = services.BuildServiceProvider();
         using (var scope = scopedProvider.CreateScope())
         {

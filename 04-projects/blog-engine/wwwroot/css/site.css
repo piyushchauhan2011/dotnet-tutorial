@@ -1,0 +1,4 @@
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+.container { max-width: 900px; margin: 0 auto; }
+.navbar-brand { font-weight: 600; }
+.table { margin-top: 1rem; }

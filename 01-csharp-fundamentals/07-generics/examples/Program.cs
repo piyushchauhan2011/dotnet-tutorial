@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Generics.Examples;
 
 // Generic class
-public class Repository<T>
+public class Repository<T> : IRepository<T>
 {
     private List<T> items = new List<T>();
 

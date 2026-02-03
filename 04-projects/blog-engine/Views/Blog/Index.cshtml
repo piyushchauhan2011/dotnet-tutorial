@@ -1,0 +1,44 @@
+@model IEnumerable<BlogEngine.Models.BlogPost>
+
+@{
+    ViewData["Title"] = "Blog Posts";
+}
+
+<h1>Blog Posts</h1>
+
+<p>
+    <a href="@Url.Action("Create", "Blog")" class="btn btn-primary">Create New Post</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Created</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var post in Model)
+        {
+            <tr>
+                <td>
+                    <a href="@Url.Action("Details", "Blog", new { id = post.Id })">@post.Title</a>
+                </td>
+                <td>@post.Author</td>
+                <td>@post.CreatedAt.ToShortDateString()</td>
+                <td>
+                    <a href="@Url.Action("Edit", "Blog", new { id = post.Id })"
+                        class="btn btn-sm btn-outline-primary">Edit</a>
+                    <form action="@Url.Action("Delete", "Blog", new { id = post.Id })" method="post"
+                        style="display: inline;">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                            onclick="return confirm('Are you sure you want to delete this post?')">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
